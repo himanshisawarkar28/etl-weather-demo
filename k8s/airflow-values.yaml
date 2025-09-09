@@ -1,0 +1,14 @@
+executor: KubernetesExecutor
+airflow:
+  fernetKey: "change-me"
+redis:
+  enabled: false
+postgresql:
+  enabled: false
+web:
+  service:
+    type: ClusterIP
+dags:
+  persistence:
+    enabled: true
+    size: 1Gi

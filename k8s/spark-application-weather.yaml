@@ -1,0 +1,28 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: weather-transform
+  namespace: default
+spec:
+  type: Python
+  mode: cluster
+  image: gcr.io/spark-operator/spark-py:v3.1.1
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/app/transform_spark.py
+  sparkVersion: "3.1.1"
+  pythonVersion: "3"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 1
+    memory: "512m"
+    serviceAccount: spark
+  executor:
+    cores: 1
+    instances: 1
+    memory: "1g"
+  arguments:
+    - --input_dir
+    - /data/raw
+    - --output_dir
+    - /data/processed

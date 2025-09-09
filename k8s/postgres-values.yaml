@@ -1,0 +1,13 @@
+        global:
+  storageClass: ""
+postgresql:
+  auth:
+    username: postgres
+    password: postgres
+    database: weather
+  primary:
+    persistence:
+      enabled: true
+      size: 5Gi
+  service:
+    type: ClusterIP
